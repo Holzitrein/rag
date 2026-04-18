@@ -1,0 +1,142 @@
+[
+  {
+    "id": "tc_001",
+    "alert": "CRITICAL: HighCPUUsage on payment-service. CPU=98%, threshold=80%. Host: prod-worker-07. Duration: 12 minutes.",
+    "relevant_docs": ["high_cpu", "high_latency", "inc_001"],
+    "reference_answer": "Root cause is likely a runaway process or background job consuming CPU. Check top/htop for process consuming 100% CPU, inspect recent deployments, review logs for loops or retry storms. Restart the offending process or roll back recent release. p99 latency SLO may be violated.",
+    "category": "cpu"
+  },
+  {
+    "id": "tc_002",
+    "alert": "WARNING: HighMemoryUsage on user-service. Memory=88%, threshold=75%. Container: user-service-7d4b9c-xk2p. Last 30 min: steady growth.",
+    "relevant_docs": ["high_memory", "pod_restart"],
+    "reference_answer": "Steady memory growth indicates a memory leak. Check heap usage with jmap, review connection pool metrics, look for objects not being garbage collected. Restart service to reclaim memory. Collect heap dump first. Risk of OOM kill if not addressed.",
+    "category": "memory"
+  },
+  {
+    "id": "tc_003",
+    "alert": "CRITICAL: ServiceDown — api-gateway. Health check /health returning 503. Last successful check: 5 minutes ago.",
+    "relevant_docs": ["service_down", "disk_space", "inc_002"],
+    "reference_answer": "Service is unavailable. Check process status, recent logs for crash reason, disk space, and environment variables. Test connectivity to dependencies. Common causes: crash, disk full, missing config, dependency failure. Restore service by fixing root cause and restarting.",
+    "category": "service_down"
+  },
+  {
+    "id": "tc_004",
+    "alert": "CRITICAL: DatabaseConnectionFailed on order-service. Pool utilization: 100/100. Error: connection pool timeout after 30s.",
+    "relevant_docs": ["database_connection", "high_error_rate", "inc_003"],
+    "reference_answer": "Connection pool exhausted. Check for connection leaks — connections not returned to pool after exceptions. Kill idle DB connections, review code for missing finally/close blocks, restart service to reclaim pool. Add pool utilization alert at 80%. All order requests failing.",
+    "category": "database"
+  },
+  {
+    "id": "tc_005",
+    "alert": "WARNING: HighErrorRate5xx on checkout-service. Error rate: 4.2%, threshold: 1%. Duration: 8 minutes. Endpoint: POST /checkout.",
+    "relevant_docs": ["high_error_rate", "database_connection", "high_latency"],
+    "reference_answer": "High 5xx rate on checkout endpoint. Check logs for exception stack traces, verify database connectivity, review recent deployments. May be caused by DB timeout, dependency failure, or code bug. Roll back if error started after deployment. SLO error budget draining rapidly.",
+    "category": "errors"
+  },
+  {
+    "id": "tc_006",
+    "alert": "WARNING: HighLatency on product-service. p99=2.1s, threshold=500ms. p95=890ms. Duration: 15 minutes.",
+    "relevant_docs": ["high_latency", "database_connection", "high_cpu"],
+    "reference_answer": "p99 latency at 2.1s significantly exceeds 500ms SLO. Check for slow DB queries using pg_stat_statements, look for N+1 query issues, review external API call times. Check CPU and GC metrics for correlation. Add slow query logging if not present.",
+    "category": "latency"
+  },
+  {
+    "id": "tc_007",
+    "alert": "CRITICAL: DiskSpaceCritical on prod-worker-03. Usage: 97%, available: 1.2GB. Filesystem: /dev/sda1.",
+    "relevant_docs": ["disk_space", "service_down", "inc_002"],
+    "reference_answer": "Disk at 97%, imminent risk of service failures. Immediately check du -sh /* for largest directories. Remove old logs with logrotate, clean temp files, remove core dumps. Free at least 10GB to stabilize. Check why disk grew — likely log accumulation without rotation.",
+    "category": "disk"
+  },
+  {
+    "id": "tc_008",
+    "alert": "CRITICAL: PodRestartingFrequently — notification-service. Restarts in last hour: 8. Current state: CrashLoopBackOff.",
+    "relevant_docs": ["pod_restart", "high_memory", "service_down"],
+    "reference_answer": "CrashLoopBackOff indicates container crashes immediately after start. Check kubectl logs --previous for crash reason, describe pod for OOMKilled in Last State. Likely causes: OOM kill, missing secret, failed dependency on startup, liveness probe too strict. Increase memory limit or fix startup configuration.",
+    "category": "kubernetes"
+  },
+  {
+    "id": "tc_009",
+    "alert": "WARNING: HighCPUUsage on analytics-service. CPU=85%. Spike started at 14:02 UTC, 3 minutes after deployment v1.8.3.",
+    "relevant_docs": ["high_cpu", "inc_001"],
+    "reference_answer": "CPU spike correlates with deployment v1.8.3. Likely a code regression — check deployment diff for new batch operations, loops, or missing pagination. Consider rolling back to v1.8.2 if CPU does not recover. Review the new code for unbounded iterations or unoptimized queries.",
+    "category": "cpu"
+  },
+  {
+    "id": "tc_010",
+    "alert": "CRITICAL: DatabaseConnectionFailed on inventory-service. Error: FATAL: password authentication failed for user 'app_user'.",
+    "relevant_docs": ["database_connection"],
+    "reference_answer": "Authentication failure to database. DB credentials are invalid or expired. Check if the secret was rotated without updating the application config. Update the database password secret, verify it matches the DB user password, redeploy or restart the service to pick up new credentials.",
+    "category": "database"
+  },
+  {
+    "id": "tc_011",
+    "alert": "WARNING: HighMemoryUsage on cache-service. Memory=91%. Redis maxmemory-policy: noeviction. Cache size growing 200MB/hour.",
+    "relevant_docs": ["high_memory"],
+    "reference_answer": "Redis cache growing without eviction configured. Set maxmemory-policy to allkeys-lru or volatile-lru to enable automatic eviction of old entries. Consider setting explicit TTL on cached keys. Current noeviction policy will cause OOM when memory is exhausted.",
+    "category": "memory"
+  },
+  {
+    "id": "tc_012",
+    "alert": "CRITICAL: ServiceDown — auth-service. Health check failing. Logs show: 'No space left on device' when writing session tokens.",
+    "relevant_docs": ["service_down", "disk_space", "inc_002"],
+    "reference_answer": "Disk full causing service crash — auth-service cannot write session tokens. Immediately free disk space: remove old logs, temp files, core dumps. Restart auth-service after freeing space. Configure disk space monitoring to alert at 80%. This is the same pattern as INC-002.",
+    "category": "disk"
+  },
+  {
+    "id": "tc_013",
+    "alert": "WARNING: HighErrorRate5xx on search-service. Rate: 2.3%. Errors started 20 minutes ago. No recent deployments.",
+    "relevant_docs": ["high_error_rate", "high_latency", "database_connection"],
+    "reference_answer": "Elevated errors with no recent deployment suggests a dependency issue or resource exhaustion. Check logs for error types, verify DB and cache connectivity, check thread pool utilization. May be caused by traffic spike exhausting connection pool or a flaky upstream service.",
+    "category": "errors"
+  },
+  {
+    "id": "tc_014",
+    "alert": "CRITICAL: PodRestartingFrequently — payment-processor. OOMKilled 5 times in 30 minutes. Memory limit: 512Mi.",
+    "relevant_docs": ["pod_restart", "high_memory"],
+    "reference_answer": "Container repeatedly OOM killed — memory limit of 512Mi is insufficient. Immediately increase memory limit to 1Gi or 2Gi in the deployment spec and redeploy. After stabilization, investigate actual memory usage to set an appropriate long-term limit. Check for memory leaks as well.",
+    "category": "kubernetes"
+  },
+  {
+    "id": "tc_015",
+    "alert": "WARNING: HighLatency on reporting-service. p99=3.8s. Database query time is 3.5s. Query: SELECT * FROM events WHERE date > '2020-01-01' ORDER BY id.",
+    "relevant_docs": ["high_latency", "database_connection"],
+    "reference_answer": "Slow query is the clear bottleneck at 3.5s. The query scans all events since 2020 — likely a missing index on the date column or too broad a date range. Add index on (date, id), narrow the query date range, or add pagination (LIMIT/OFFSET). Check EXPLAIN plan.",
+    "category": "latency"
+  },
+  {
+    "id": "tc_016",
+    "alert": "CRITICAL: HighCPUUsage on ml-service. CPU=99%. Process: python model_inference.py PID=4521. Load spike for 25 minutes.",
+    "relevant_docs": ["high_cpu"],
+    "reference_answer": "Python inference process consuming 100% CPU. Check if this is a legitimate load spike (increase in prediction requests) or a runaway job. For legitimate load: scale horizontally or add request queuing. For runaway: check for infinite loop in preprocessing, check model input for adversarial large inputs. Profile with py-spy.",
+    "category": "cpu"
+  },
+  {
+    "id": "tc_017",
+    "alert": "WARNING: HighErrorRate5xx on gateway. Rate: 1.5%. All errors are 504 Gateway Timeout. Backend: user-service response time 28s.",
+    "relevant_docs": ["high_error_rate", "high_latency", "service_down"],
+    "reference_answer": "Gateway timeout caused by user-service responding at 28 seconds. The backend is severely degraded. Check user-service for CPU/memory issues, slow database queries, or deadlock. Reduce gateway timeout to fail fast. Investigate user-service independently using its own metrics and logs.",
+    "category": "errors"
+  },
+  {
+    "id": "tc_018",
+    "alert": "CRITICAL: DatabaseConnectionFailed — all microservices reporting DB unreachable. PostgreSQL host: db-primary-01. Last heartbeat: 8 minutes ago.",
+    "relevant_docs": ["database_connection", "service_down", "inc_003"],
+    "reference_answer": "Primary database is completely unreachable — this is a P0. Check if db-primary-01 is running, verify network connectivity, check if failover to replica is possible. All services depending on DB are down. Escalate to DBA team immediately. Enable read-only mode on services if replica is available.",
+    "category": "database"
+  },
+  {
+    "id": "tc_019",
+    "alert": "WARNING: DiskSpaceCritical on log-aggregator. Usage: 89%. Log ingestion rate: 2GB/hour. Volume size: 200GB.",
+    "relevant_docs": ["disk_space"],
+    "reference_answer": "At 2GB/hour ingestion with 89% usage, disk will be full in ~11 hours. Implement log retention policy to delete logs older than 7 days, configure log compression, add more disk capacity. Set up automated cleanup cron job. Plan for long-term storage solution (S3 archival).",
+    "category": "disk"
+  },
+  {
+    "id": "tc_020",
+    "alert": "CRITICAL: PodRestartingFrequently — api-worker. CrashLoopBackOff. Logs: 'Error: DATABASE_URL environment variable is not set'.",
+    "relevant_docs": ["pod_restart", "database_connection"],
+    "reference_answer": "Pod crashes at startup due to missing DATABASE_URL environment variable. Check the Kubernetes deployment spec or Helm values — the secret containing DATABASE_URL was likely not mounted. Verify the secret exists in the namespace: kubectl get secret. Add the missing env variable reference and redeploy.",
+    "category": "kubernetes"
+  }
+]

@@ -1,0 +1,31 @@
+services:
+
+  # ── Full evaluation (RAG vs Baseline) with real Claude API calls ──────────
+  # Before running: cp .env.example .env  and fill in ANTHROPIC_API_KEY
+  evaluate:
+    build: .
+    image: rag-demo:latest
+    env_file: .env
+    volumes:
+      - ./results:/app/results
+    command: ["--top-k", "5"]
+
+  # ── Offline mode — no API key, no .env needed ────────────────────────────
+  evaluate-offline:
+    build: .
+    image: rag-demo:latest
+    volumes:
+      - ./results:/app/results
+    command: ["--skip-llm", "--top-k", "5"]
+
+  # ── Interactive shell for debugging ─────────────────────────────────────
+  shell:
+    build: .
+    image: rag-demo:latest
+    volumes:
+      - ./results:/app/results
+      - ./src:/app/src
+      - ./eval:/app/eval
+    entrypoint: ["/bin/bash"]
+    stdin_open: true
+    tty: true

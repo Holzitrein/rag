@@ -1,0 +1,15 @@
+{
+  "mean_precision_at_k": 0.7,
+  "mean_recall_at_k": 0.75,
+  "mean_mrr": 0.7417,
+  "mean_mean_cosine_score": 0.5646,
+  "mean_rag_rouge_l": 0.124,
+  "mean_baseline_rouge_l": 0.124,
+  "mean_rouge_l_improvement": 0.0,
+  "mean_context_coverage": 0.4769,
+  "mean_rag_retrieval_latency_ms": 11.4,
+  "mean_rag_generation_latency_ms": 919.635,
+  "mean_rag_total_latency_ms": 931.035,
+  "mean_baseline_latency_ms": 861.48,
+  "num_test_cases": 20
+}

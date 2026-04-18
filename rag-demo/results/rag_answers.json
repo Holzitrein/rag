@@ -1,0 +1,194 @@
+[
+  {
+    "id": "tc_001",
+    "alert": "CRITICAL: HighCPUUsage on payment-service. CPU=98%, threshold=80%. Host: prod-worker-07. Duration: 12 minutes.",
+    "answer": "Root cause: resource exhaustion or dependency failure. Steps: 1) check logs 2) verify connectivity 3) review recent deployments. Resolution: restart service, roll back if caused by deployment. SLO: availability impacted.",
+    "context_sources": [
+      "inc_001",
+      "high_cpu",
+      "high_latency"
+    ]
+  },
+  {
+    "id": "tc_002",
+    "alert": "WARNING: HighMemoryUsage on user-service. Memory=88%, threshold=75%. Container: user-service-7d4b9c-xk2p. Last 30 min: steady growth.",
+    "answer": "Root cause: resource exhaustion or dependency failure. Steps: 1) check logs 2) verify connectivity 3) review recent deployments. Resolution: restart service, roll back if caused by deployment. SLO: availability impacted.",
+    "context_sources": [
+      "high_memory",
+      "high_cpu",
+      "disk_space"
+    ]
+  },
+  {
+    "id": "tc_003",
+    "alert": "CRITICAL: ServiceDown — api-gateway. Health check /health returning 503. Last successful check: 5 minutes ago.",
+    "answer": "Root cause: resource exhaustion or dependency failure. Steps: 1) check logs 2) verify connectivity 3) review recent deployments. Resolution: restart service, roll back if caused by deployment. SLO: availability impacted.",
+    "context_sources": [
+      "high_error_rate",
+      "service_down",
+      "inc_002"
+    ]
+  },
+  {
+    "id": "tc_004",
+    "alert": "CRITICAL: DatabaseConnectionFailed on order-service. Pool utilization: 100/100. Error: connection pool timeout after 30s.",
+    "answer": "Root cause: resource exhaustion or dependency failure. Steps: 1) check logs 2) verify connectivity 3) review recent deployments. Resolution: restart service, roll back if caused by deployment. SLO: availability impacted.",
+    "context_sources": [
+      "inc_003",
+      "database_connection"
+    ]
+  },
+  {
+    "id": "tc_005",
+    "alert": "WARNING: HighErrorRate5xx on checkout-service. Error rate: 4.2%, threshold: 1%. Duration: 8 minutes. Endpoint: POST /checkout.",
+    "answer": "Root cause: resource exhaustion or dependency failure. Steps: 1) check logs 2) verify connectivity 3) review recent deployments. Resolution: restart service, roll back if caused by deployment. SLO: availability impacted.",
+    "context_sources": [
+      "inc_003",
+      "inc_002",
+      "high_error_rate",
+      "high_latency"
+    ]
+  },
+  {
+    "id": "tc_006",
+    "alert": "WARNING: HighLatency on product-service. p99=2.1s, threshold=500ms. p95=890ms. Duration: 15 minutes.",
+    "answer": "Root cause: resource exhaustion or dependency failure. Steps: 1) check logs 2) verify connectivity 3) review recent deployments. Resolution: restart service, roll back if caused by deployment. SLO: availability impacted.",
+    "context_sources": [
+      "inc_001",
+      "high_cpu",
+      "high_latency"
+    ]
+  },
+  {
+    "id": "tc_007",
+    "alert": "CRITICAL: DiskSpaceCritical on prod-worker-03. Usage: 97%, available: 1.2GB. Filesystem: /dev/sda1.",
+    "answer": "Root cause: resource exhaustion or dependency failure. Steps: 1) check logs 2) verify connectivity 3) review recent deployments. Resolution: restart service, roll back if caused by deployment. SLO: availability impacted.",
+    "context_sources": [
+      "high_cpu",
+      "disk_space",
+      "inc_002"
+    ]
+  },
+  {
+    "id": "tc_008",
+    "alert": "CRITICAL: PodRestartingFrequently — notification-service. Restarts in last hour: 8. Current state: CrashLoopBackOff.",
+    "answer": "Root cause: resource exhaustion or dependency failure. Steps: 1) check logs 2) verify connectivity 3) review recent deployments. Resolution: restart service, roll back if caused by deployment. SLO: availability impacted.",
+    "context_sources": [
+      "pod_restart"
+    ]
+  },
+  {
+    "id": "tc_009",
+    "alert": "WARNING: HighCPUUsage on analytics-service. CPU=85%. Spike started at 14:02 UTC, 3 minutes after deployment v1.8.3.",
+    "answer": "Root cause: resource exhaustion or dependency failure. Steps: 1) check logs 2) verify connectivity 3) review recent deployments. Resolution: restart service, roll back if caused by deployment. SLO: availability impacted.",
+    "context_sources": [
+      "inc_001",
+      "high_cpu",
+      "high_latency"
+    ]
+  },
+  {
+    "id": "tc_010",
+    "alert": "CRITICAL: DatabaseConnectionFailed on inventory-service. Error: FATAL: password authentication failed for user 'app_user'.",
+    "answer": "Root cause: resource exhaustion or dependency failure. Steps: 1) check logs 2) verify connectivity 3) review recent deployments. Resolution: restart service, roll back if caused by deployment. SLO: availability impacted.",
+    "context_sources": [
+      "inc_003",
+      "service_down",
+      "database_connection"
+    ]
+  },
+  {
+    "id": "tc_011",
+    "alert": "WARNING: HighMemoryUsage on cache-service. Memory=91%. Redis maxmemory-policy: noeviction. Cache size growing 200MB/hour.",
+    "answer": "Root cause: resource exhaustion or dependency failure. Steps: 1) check logs 2) verify connectivity 3) review recent deployments. Resolution: restart service, roll back if caused by deployment. SLO: availability impacted.",
+    "context_sources": [
+      "high_memory"
+    ]
+  },
+  {
+    "id": "tc_012",
+    "alert": "CRITICAL: ServiceDown — auth-service. Health check failing. Logs show: 'No space left on device' when writing session tokens.",
+    "answer": "Root cause: resource exhaustion or dependency failure. Steps: 1) check logs 2) verify connectivity 3) review recent deployments. Resolution: restart service, roll back if caused by deployment. SLO: availability impacted.",
+    "context_sources": [
+      "service_down",
+      "disk_space",
+      "inc_002"
+    ]
+  },
+  {
+    "id": "tc_013",
+    "alert": "WARNING: HighErrorRate5xx on search-service. Rate: 2.3%. Errors started 20 minutes ago. No recent deployments.",
+    "answer": "Root cause: resource exhaustion or dependency failure. Steps: 1) check logs 2) verify connectivity 3) review recent deployments. Resolution: restart service, roll back if caused by deployment. SLO: availability impacted.",
+    "context_sources": [
+      "database_connection",
+      "high_error_rate",
+      "high_latency"
+    ]
+  },
+  {
+    "id": "tc_014",
+    "alert": "CRITICAL: PodRestartingFrequently — payment-processor. OOMKilled 5 times in 30 minutes. Memory limit: 512Mi.",
+    "answer": "Root cause: resource exhaustion or dependency failure. Steps: 1) check logs 2) verify connectivity 3) review recent deployments. Resolution: restart service, roll back if caused by deployment. SLO: availability impacted.",
+    "context_sources": [
+      "service_down",
+      "pod_restart"
+    ]
+  },
+  {
+    "id": "tc_015",
+    "alert": "WARNING: HighLatency on reporting-service. p99=3.8s. Database query time is 3.5s. Query: SELECT * FROM events WHERE date > '2020-01-01' ORDER BY id.",
+    "answer": "Root cause: resource exhaustion or dependency failure. Steps: 1) check logs 2) verify connectivity 3) review recent deployments. Resolution: restart service, roll back if caused by deployment. SLO: availability impacted.",
+    "context_sources": [
+      "inc_001",
+      "inc_003",
+      "high_latency"
+    ]
+  },
+  {
+    "id": "tc_016",
+    "alert": "CRITICAL: HighCPUUsage on ml-service. CPU=99%. Process: python model_inference.py PID=4521. Load spike for 25 minutes.",
+    "answer": "Root cause: resource exhaustion or dependency failure. Steps: 1) check logs 2) verify connectivity 3) review recent deployments. Resolution: restart service, roll back if caused by deployment. SLO: availability impacted.",
+    "context_sources": [
+      "inc_001",
+      "high_cpu",
+      "high_latency"
+    ]
+  },
+  {
+    "id": "tc_017",
+    "alert": "WARNING: HighErrorRate5xx on gateway. Rate: 1.5%. All errors are 504 Gateway Timeout. Backend: user-service response time 28s.",
+    "answer": "Root cause: resource exhaustion or dependency failure. Steps: 1) check logs 2) verify connectivity 3) review recent deployments. Resolution: restart service, roll back if caused by deployment. SLO: availability impacted.",
+    "context_sources": [
+      "database_connection",
+      "inc_002",
+      "high_error_rate",
+      "high_latency"
+    ]
+  },
+  {
+    "id": "tc_018",
+    "alert": "CRITICAL: DatabaseConnectionFailed — all microservices reporting DB unreachable. PostgreSQL host: db-primary-01. Last heartbeat: 8 minutes ago.",
+    "answer": "Root cause: resource exhaustion or dependency failure. Steps: 1) check logs 2) verify connectivity 3) review recent deployments. Resolution: restart service, roll back if caused by deployment. SLO: availability impacted.",
+    "context_sources": [
+      "inc_003",
+      "database_connection"
+    ]
+  },
+  {
+    "id": "tc_019",
+    "alert": "WARNING: DiskSpaceCritical on log-aggregator. Usage: 89%. Log ingestion rate: 2GB/hour. Volume size: 200GB.",
+    "answer": "Root cause: resource exhaustion or dependency failure. Steps: 1) check logs 2) verify connectivity 3) review recent deployments. Resolution: restart service, roll back if caused by deployment. SLO: availability impacted.",
+    "context_sources": [
+      "disk_space",
+      "inc_002"
+    ]
+  },
+  {
+    "id": "tc_020",
+    "alert": "CRITICAL: PodRestartingFrequently — api-worker. CrashLoopBackOff. Logs: 'Error: DATABASE_URL environment variable is not set'.",
+    "answer": "Root cause: resource exhaustion or dependency failure. Steps: 1) check logs 2) verify connectivity 3) review recent deployments. Resolution: restart service, roll back if caused by deployment. SLO: availability impacted.",
+    "context_sources": [
+      "pod_restart"
+    ]
+  }
+]
